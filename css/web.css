@@ -1,0 +1,370 @@
+/*
+============================================================================
+PROJECTE: dades (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: El que és només de Dades: el núvol d'enquestes amb la franja, les 40 persones,
+     la taula de proves i les preguntes.
+DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
+============================================================================
+*/
+
+/* ── Les 40 persones ───────────────────────────────────────────────────── */
+.gent {
+    max-width: 440px;
+}
+.gent .si {
+    fill: var(--blau);
+    stroke: var(--blau);
+    stroke-width: 2.5;
+}
+.gent .no {
+    fill: none;
+    stroke: var(--gris);
+    stroke-width: 2.5;
+}
+
+/* ── El núvol ──────────────────────────────────────────────────────────── */
+.nuvol {
+    max-width: 560px;
+}
+.nuvol.movible {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.guia {
+    stroke: var(--t-buit);
+    stroke-width: 1;
+}
+.eix {
+    stroke: var(--gris);
+    stroke-width: 1.5;
+}
+.num {
+    fill: var(--text-suau);
+    font-size: 11.5px;
+}
+.num.fort {
+    fill: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+.punt {
+    fill: var(--blau);
+    stroke: var(--t-fons);
+    stroke-width: 0.7;
+}
+.fons {
+    fill: var(--primari);
+    opacity: 0.16;
+}
+.vora {
+    stroke: var(--primari);
+    stroke-width: 2;
+}
+.toc {
+    fill: transparent;
+}
+.nansa {
+    cursor: ew-resize;
+}
+.nansa:focus {
+    outline: none;
+}
+.boto-vora {
+    fill: var(--primari);
+    stroke: var(--t-fons);
+    stroke-width: 2;
+}
+.fletxes {
+    fill: none;
+    stroke: var(--sobre-primari);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.nansa:focus-visible .boto-vora {
+    stroke: var(--focus);
+    stroke-width: 4;
+}
+.barra {
+    stroke: var(--blau-clar);
+    stroke-width: 1.3;
+}
+.barra.falla {
+    stroke: var(--taronja);
+    stroke-width: 2.6;
+}
+.barra.teva {
+    stroke: var(--blau-fosc);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+.barra.teva.falla {
+    stroke: var(--taronja-fosc);
+}
+.real {
+    stroke: var(--text);
+    stroke-width: 2;
+}
+
+/* ── Textos i camps ────────────────────────────────────────────────────── */
+.bloc {
+    margin-bottom: 12px;
+}
+.total {
+    margin: 0 0 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+.petit {
+    font-size: 0.88em;
+    color: var(--text-suau);
+}
+.petit:empty {
+    display: none;
+}
+.dit {
+    color: var(--text-suau);
+}
+.unitat {
+    font-weight: 600;
+}
+.interval .camp {
+    width: 72px;
+}
+.linia .boto.curt {
+    flex: 1;
+    min-width: 110px;
+}
+.provats {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 14px;
+    border-collapse: collapse;
+    text-align: center;
+}
+.provats th,
+.provats td {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--vora-panell);
+}
+.provats th {
+    color: var(--text-suau);
+    font-size: 0.88em;
+}
+.provats .ara td {
+    background: var(--primari-clar);
+    font-weight: 700;
+}
+
+/* ── Preguntes ─────────────────────────────────────────────────────────── */
+.pregunta {
+    margin: 6px 0 8px;
+    font-weight: 600;
+}
+.opcions {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.opcio {
+    min-height: 48px;
+    padding: 9px 13px;
+    border: 2px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    cursor: pointer;
+}
+.opcio.be {
+    border-color: var(--be);
+    background: var(--be-fons);
+    color: var(--be);
+}
+.opcio.triada {
+    border-color: var(--primari);
+    background: var(--primari-clar);
+}
+.opcio.mal {
+    border-color: var(--error);
+    border-style: dashed;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targes {
+    display: grid;
+    gap: 10px;
+}
+.targa {
+    padding: 13px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    cursor: pointer;
+}
+.targa span {
+    grid-column: 1;
+    color: var(--text-suau);
+    font-size: 0.94em;
+}
+.targa small {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--primari-fosc);
+}
+
+/* ── La mitjana i la mediana ───────────────────────────────────────────── */
+.linia-punts {
+    max-width: 560px;
+}
+.linia-punts.movible {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.post {
+    fill: var(--gris);
+}
+.peus path {
+    stroke: var(--vora);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+.persona circle {
+    fill: var(--blau);
+    stroke: var(--t-fons);
+    stroke-width: 1.2;
+}
+.persona.activa {
+    cursor: pointer;
+}
+.movible .persona.activa {
+    cursor: ew-resize;
+}
+.persona.be circle {
+    fill: var(--verd);
+}
+.persona.mal circle {
+    fill: var(--error);
+}
+.persona:focus {
+    outline: none;
+}
+.persona:focus-visible circle {
+    stroke: var(--focus);
+    stroke-width: 3;
+}
+.marca text {
+    font-size: 12.5px;
+    font-weight: 700;
+}
+.marca.mitjana {
+    fill: var(--primari-fosc);
+}
+.marca.mediana {
+    fill: var(--taronja-fosc);
+}
+.marca.mediana path {
+    stroke: var(--taronja-fosc);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.llista {
+    font-weight: 600;
+    text-align: center;
+}
+.titular {
+    margin: 4px 0 12px;
+    padding: 14px;
+    border: 1px solid var(--vora);
+    border-radius: 4px;
+    background: var(--panell);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* ── La recta entre els punts ──────────────────────────────────────────── */
+.pla {
+    max-width: 560px;
+}
+.pla .nansa {
+    cursor: ns-resize;
+    touch-action: none;
+}
+.pla .eix {
+    fill: none;
+}
+.recta {
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+.recta.teva {
+    stroke: var(--blau);
+}
+.recta.millor {
+    stroke: var(--taronja);
+}
+.pla .punt {
+    fill: var(--text);
+}
+.error {
+    stroke: var(--error);
+    stroke-width: 1.8;
+}
+.ratlla-nora {
+    stroke: var(--lila);
+    stroke-width: 1.6;
+    stroke-dasharray: 4 4;
+}
+.punt-nora {
+    fill: var(--lila);
+    stroke: var(--t-fons);
+    stroke-width: 1.5;
+}
+.rectes-taula {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto 12px;
+    border-collapse: collapse;
+}
+.rectes-taula th,
+.rectes-taula td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--vora-panell);
+    text-align: left;
+    font-weight: 600;
+}
+.mostra {
+    display: inline-block;
+    width: 20px;
+    margin-right: 8px;
+    border-top: 4px solid var(--blau);
+    vertical-align: middle;
+}
+.mostra.millor {
+    border-color: var(--taronja);
+}
+.bloc + .bloc {
+    margin-top: 0;
+}
+.boto + .boto {
+    margin-top: 8px;
+}
+
+/* ── Tornar a començar ─────────────────────────────────────────────────── */
+.peu-pas {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vora-panell);
+}
+.peu-pas .dos .boto {
+    margin-top: 0;
+}
